@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marathon Participants</title>
+</head>
+<body>
+
+    <h1>Registered Participants</h1>
+    <form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search participant by name..."
+    >
+
+    <button type="submit">Search</button>
+
+    </form>
+
+    {% for participant in participants %}
+        <h3>{{ participant.name }}</h3>
+        <!-- <p>Email: {{ participant.email }}</p> -->
+        <!-- <p>Age: {{ participant.age }}</p>
+          -->
+        <p>Registraion id : {{participant.id}}</p>
+        <a href="{% url 'delete_participant' participant.id %}">Delete</a>
+        <hr>
+    {% empty %}
+        <p>No participants registered yet.</p>
+    {% endfor %}
+
+</body>
+</html>
